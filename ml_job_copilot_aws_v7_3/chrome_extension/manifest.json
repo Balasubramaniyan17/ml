@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "ML Job Copilot Extension",
+  "version": "7.1.0",
+  "description": "Connects to your ML Job Copilot server (AWS or local) to tailor resumes, auto-fill Machine Learning Engineer applications, and learn new answers automatically.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ML Job Copilot Auto-Applier"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
